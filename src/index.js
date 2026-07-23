@@ -1,9 +1,13 @@
-import React, { Component } from "react";
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./index.css";
+import App from "./App";
 
-class HelloWorld extends Component {
-  render() {
-    return <h1>Hello World!</h1>;
-  }
-}
+const root = ReactDOM.createRoot(document.getElementById("root"));
 
-export default HelloWorld;
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+);

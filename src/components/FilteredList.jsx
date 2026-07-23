@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import { DropdownButton, MenuItem } from "react-bootstrap";
+import { Dropdown, Form } from "react-bootstrap";
 import List from "./List";
 
 class FilteredList extends Component {
@@ -25,8 +25,7 @@ class FilteredList extends Component {
   };
 
   filterItem = (item) => {
-    const matchesSearch =
-      item.name.toLowerCase().search(this.state.search) !== -1;
+    const matchesSearch = item.name.toLowerCase().includes(this.state.search);
 
     const matchesType =
       this.state.type === "All" || item.type === this.state.type;
@@ -39,13 +38,22 @@ class FilteredList extends Component {
 
     return (
       <div>
-        <input type="text" placeholder="Search..." onChange={this.onSearch} />
+        <Form.Control
+          type="text"
+          placeholder="Search..."
+          onChange={this.onSearch}
+          className="mb-3"
+        />
 
-        <DropdownButton title="Filter" onSelect={this.onFilter}>
-          <MenuItem eventKey="All">All</MenuItem>
-          <MenuItem eventKey="Fruit">Fruit</MenuItem>
-          <MenuItem eventKey="Vegetable">Vegetables</MenuItem>
-        </DropdownButton>
+        <Dropdown onSelect={this.onFilter} className="mb-3">
+          <Dropdown.Toggle variant="primary">Filter</Dropdown.Toggle>
+
+          <Dropdown.Menu>
+            <Dropdown.Item eventKey="All">All</Dropdown.Item>
+            <Dropdown.Item eventKey="Fruit">Fruit</Dropdown.Item>
+            <Dropdown.Item eventKey="Vegetable">Vegetables</Dropdown.Item>
+          </Dropdown.Menu>
+        </Dropdown>
 
         <List items={filteredItems} />
       </div>
